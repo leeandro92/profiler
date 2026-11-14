@@ -39,12 +39,6 @@ const GROUPS = [
       },
       { id: "g1-aros", name: "Aros", gender: "hombre" },
       { id: "g1-andres", name: "Andres", gender: "mujer", blockedRoles: ["embarque.etd"] },
-      {
-        id: "g1-morena-berns",
-        name: "Bernz",
-        gender: "mujer",
-        blockedRoles: ["embarque.etd", "principales.catering"],
-      },
       { id: "g1-charlie", name: "Castillo", gender: "hombre", operational: false },
     ],
   },

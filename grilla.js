@@ -14,7 +14,6 @@ const monthNames = [
 ];
 
 const PERSON_GENDERS = {
-  "abigail frank": "mujer",
   "acuña franco": "hombre",
   "acuna franco": "hombre",
   "ailin andres": "mujer",
@@ -35,8 +34,6 @@ const PERSON_GENDERS = {
   "marine rosini": "mujer",
   "micaela alvarez": "mujer",
   "milagros rolon": "mujer",
-  "morena berns": "mujer",
-  "morena bernz": "mujer",
   "nieto leandro": "hombre",
   "sofia ibarra": "mujer",
   "rubilar helena": "mujer",
@@ -46,7 +43,6 @@ const PERSON_GENDERS = {
 };
 
 const PERSON_COLORS = {
-  "abigail frank": "#f43f5e",
   "leandro nieto": "#2563eb",
   "nieto leandro": "#2563eb",
   "ailin andres": "#db2777",
@@ -83,8 +79,6 @@ const PERSON_COLORS = {
   "micaela alvarez": "#475569",
   "leonardo feldman": "#1d4ed8",
   "leonardo felman": "#1d4ed8",
-  "morena berns": "#3cd81d",
-  "morena bernz": "#3cd81d",
 };
 
 const GRILLA_LEGEND_PEOPLE = [
@@ -109,10 +103,8 @@ const GRILLA_LEGEND_PEOPLE = [
   { name: "Kyara Rodriguez", color: "#e11d48" },
   { name: "Micaela Alvarez", color: "#475569" },
   { name: "Leonardo Feldman", color: "#1d4ed8" },
-  { name: "Morena Bernz", color: "#3cd81d" },
   { name: "Katarina Miloslavich", color: "#f97316" },
   { name: "Juliana Lopez", color: "#8b5cf6" },
-  { name: "Abigail Frank", color: "#f43f5e" },
 ];
 
 let grillaData = {};
