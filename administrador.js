@@ -157,10 +157,19 @@ function createAdministratorDayCell(date, isCurrentMonth) {
   const isoDate = toAdminISODate(date);
   const assignments = adminVacations[isoDate] || [];
   const cell = document.createElement("article");
+  const isWeekend = date.getDay() === 0 || date.getDay() === 6;
+  const holidayName = window.CalendarHolidays?.argentina2027?.[isoDate];
   cell.className = "day-cell admin-readonly-day";
   cell.setAttribute("aria-label", formatAdminDisplayDate(isoDate));
 
   if (!isCurrentMonth) cell.classList.add("is-muted");
+  if (isWeekend) cell.classList.add("is-weekend");
+  if (holidayName) {
+    cell.classList.add("is-holiday");
+    cell.dataset.holiday = holidayName;
+    cell.title = `Feriado nacional: ${holidayName}`;
+    cell.setAttribute("aria-label", `Feriado nacional ${holidayName}. ${formatAdminDisplayDate(isoDate)}`);
+  }
   if (isoDate === toAdminISODate(adminToday)) cell.classList.add("is-today");
 
   const visibleAssignments = assignments.slice(0, 4);

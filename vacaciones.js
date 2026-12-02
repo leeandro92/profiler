@@ -374,6 +374,8 @@ function createDayCell(date) {
   const cell = document.createElement("button");
   const assignments = vacations[isoDate] || [];
   const isCurrentMonth = date.getMonth() === currentMonth;
+  const isWeekend = date.getDay() === 0 || date.getDay() === 6;
+  const holidayName = window.CalendarHolidays?.argentina2027?.[isoDate];
 
   cell.type = "button";
   cell.className = "day-cell";
@@ -381,6 +383,13 @@ function createDayCell(date) {
   cell.dataset.date = isoDate;
 
   if (!isCurrentMonth) cell.classList.add("is-muted");
+  if (isWeekend) cell.classList.add("is-weekend");
+  if (holidayName) {
+    cell.classList.add("is-holiday");
+    cell.dataset.holiday = holidayName;
+    cell.title = `Feriado nacional: ${holidayName}`;
+    cell.setAttribute("aria-label", `Feriado nacional ${holidayName}. Abrir ${formatDisplayDate(isoDate)}`);
+  }
   if (isSameDate(date, today)) cell.classList.add("is-today");
   if (isDateInSelectedRange(isoDate)) cell.classList.add("is-range-selected");
 
