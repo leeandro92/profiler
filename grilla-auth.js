@@ -1,6 +1,9 @@
 const GRILLA_AUTH_SDK_VERSION = "12.12.1";
 const grillaShell = document.querySelector("[data-grilla-shell]");
 const grillaLogoutButton = document.querySelector("[data-auth-logout]");
+const GRILLA_EMAIL_VERIFICATION_BYPASSES = new Set(
+  (window.FirebaseAppConfig?.emailVerificationBypassEmails || []).map(normalizeGrillaEmail),
+);
 
 initGrillaAuth();
 
@@ -50,7 +53,11 @@ async function createGrillaAuthClient() {
 }
 
 function isAllowedGrillaUser(user) {
-  return Boolean(user?.emailVerified);
+  return Boolean(user?.emailVerified) || GRILLA_EMAIL_VERIFICATION_BYPASSES.has(normalizeGrillaEmail(user?.email));
+}
+
+function normalizeGrillaEmail(value) {
+  return String(value || "").trim().toLowerCase();
 }
 
 function lockGrillaView() {

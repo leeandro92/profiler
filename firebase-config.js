@@ -2,6 +2,7 @@ window.FirebaseAppConfig = {
   enabled: true,
   historyCollection: "profilers_history",
   vacationsCollection: "profilers_vacations",
+  emailVerificationBypassEmails: ["ailin.andres91@gmail.com"],
   firebaseConfig: {
     apiKey: "AIzaSyClnU9_vOKp2rdqebu7APEsP5r9nlDKC6I",
     authDomain: "profiler-7fdb3.firebaseapp.com",

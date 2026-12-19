@@ -9,6 +9,9 @@ const AUTH_NAV_GENDER_BY_EMAIL = new Map([
   ["brestlauraceleste@gmail.com", "female"],
   ["shaka0021@gmail.com", "female"],
 ]);
+const AUTH_NAV_EMAIL_VERIFICATION_BYPASSES = new Set(
+  (window.FirebaseAppConfig?.emailVerificationBypassEmails || []).map(normalizeAuthEmail),
+);
 
 const protectedVacationLinks = [...document.querySelectorAll("[data-vacations-link]")];
 const protectedGrillaLinks = [...document.querySelectorAll("[data-grilla-link]")];
@@ -57,11 +60,11 @@ async function initAuthNavigation() {
 
       if (isOwnerProtectedPage && !isAllowedVacationsUser(user)) {
         lockOwnerProtectedShell();
-        window.location.replace(user?.emailVerified ? "administrador.html" : "index.html");
+        window.location.replace(isAcceptedAuthUser(user) ? "administrador.html" : "index.html");
         return;
       }
 
-      if (!user?.emailVerified) {
+      if (!isAcceptedAuthUser(user)) {
         lockProtectedShells();
         updateAuthProfileMenus(null);
         return;
@@ -111,7 +114,7 @@ async function createAuthNavClient() {
 
 function setAuthNavigationState(user) {
   const hasSession = Boolean(user);
-  const isLoggedIn = Boolean(user?.emailVerified);
+  const isLoggedIn = isAcceptedAuthUser(user);
   const canSeeVacations = isAllowedVacationsUser(user);
 
   ownerPageLinks.forEach((link) => {
@@ -367,6 +370,10 @@ function isAllowedVacationsUser(user) {
   return Boolean(user?.emailVerified) && OWNER_ALLOWED_EMAILS.has(normalizeAuthEmail(user?.email));
 }
 
+function isAcceptedAuthUser(user) {
+  return Boolean(user?.emailVerified) || AUTH_NAV_EMAIL_VERIFICATION_BYPASSES.has(normalizeAuthEmail(user?.email));
+}
+
 function getCurrentPageName() {
   const pageName = window.location.pathname.split("/").pop();
   return pageName || "index.html";
@@ -386,14 +393,14 @@ function getCurrentAccessRule(pageName) {
 
 function canAccessCurrentPage(user) {
   if (currentAccessRule === "public") return true;
-  if (!user?.emailVerified) return false;
+  if (!isAcceptedAuthUser(user)) return false;
   if (currentAccessRule === "owner") return isAllowedVacationsUser(user);
   if (currentAccessRule === "verified") return true;
   return false;
 }
 
 function redirectToAllowedPage(user) {
-  const redirectTarget = user?.emailVerified ? "administrador.html" : "index.html";
+  const redirectTarget = isAcceptedAuthUser(user) ? "administrador.html" : "index.html";
   if (currentPageName !== redirectTarget) {
     window.location.replace(redirectTarget);
   }

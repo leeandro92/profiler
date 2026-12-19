@@ -5,6 +5,9 @@ const LOGIN_OWNER_EMAILS = new Set([LOGIN_VACATIONS_ALLOWED_EMAIL, "brestlaurace
 const MAX_REGISTERED_USERS = 30;
 const BLOCKED_REGISTER_EMAILS = new Set(["lauracelestebrest@hotmail.com"]);
 const AUTH_GENDER_OVERRIDES = new Map([["shaka0021@gmail.com", "mujer"]]);
+const LOGIN_EMAIL_VERIFICATION_BYPASSES = new Set(
+  (window.FirebaseAppConfig?.emailVerificationBypassEmails || []).map(normalizeEmail),
+);
 
 const authElements = {
   loginView: document.querySelector("#loginView"),
@@ -253,7 +256,7 @@ async function handleLoginSubmit(event) {
     const credentials = await authTools.signInWithEmailAndPassword(firebaseAuth, email, password);
     await credentials.user.reload();
 
-    if (!credentials.user.emailVerified) {
+    if (!isAcceptedLoginUser(credentials.user)) {
       pendingVerificationCredentials = { email, password };
       const verificationResult = await sendVerificationEmailSafely(credentials.user);
       await authTools.signOut(firebaseAuth);
@@ -510,7 +513,7 @@ async function sendVerificationEmailWithRestFallback(user, originalError) {
 
 function updateSessionState(user) {
   if (user) {
-    if (!user.emailVerified) {
+    if (!isAcceptedLoginUser(user)) {
       if (isResendingVerificationEmail) return;
 
       authTools?.signOut(firebaseAuth).catch((error) => {
@@ -529,6 +532,10 @@ function updateSessionState(user) {
   } else {
     setAuthStatus("Ingresa tus datos para iniciar sesion.", "neutral");
   }
+}
+
+function isAcceptedLoginUser(user) {
+  return Boolean(user?.emailVerified) || LOGIN_EMAIL_VERIFICATION_BYPASSES.has(normalizeEmail(user?.email));
 }
 
 function validateEmailAndPassword(email, password) {

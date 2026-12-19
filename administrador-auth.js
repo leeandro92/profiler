@@ -4,6 +4,9 @@ const adminLogoutButton = document.querySelector("#vacationLogoutButton");
 const adminShell = document.querySelector("[data-admin-shell]");
 const adminNav = document.querySelector("[data-admin-nav]");
 const adminLinks = [...document.querySelectorAll("[data-admin-link]")];
+const ADMIN_EMAIL_VERIFICATION_BYPASSES = new Set(
+  (window.FirebaseAppConfig?.emailVerificationBypassEmails || []).map(normalizeAdministratorEmail),
+);
 
 initAdministratorAuth();
 
@@ -21,7 +24,7 @@ async function initAdministratorAuth() {
     const { auth, authTools } = await createAdministratorAuthClient();
 
     authTools.onAuthStateChanged(auth, (user) => {
-      if (!user?.emailVerified) {
+      if (!isAcceptedAdministratorUser(user)) {
         lockAdministratorView();
         window.location.href = "index.html";
         return;
@@ -51,6 +54,14 @@ function unlockAdministratorView() {
   adminNav?.removeAttribute("hidden");
   setAdministratorLinksVisible(true);
   document.dispatchEvent(new CustomEvent("administrator-auth-ready"));
+}
+
+function isAcceptedAdministratorUser(user) {
+  return Boolean(user?.emailVerified) || ADMIN_EMAIL_VERIFICATION_BYPASSES.has(normalizeAdministratorEmail(user?.email));
+}
+
+function normalizeAdministratorEmail(value) {
+  return String(value || "").trim().toLowerCase();
 }
 
 function setAdministratorLinksVisible(visible) {
