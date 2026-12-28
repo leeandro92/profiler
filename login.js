@@ -319,7 +319,7 @@ async function handleRecoverySubmit(event) {
     }
 
     setAuthStatus("Enviando email de recuperacion...", "loading");
-    await authTools.sendPasswordResetEmail(firebaseAuth, email, getPasswordResetSettings());
+    await authTools.sendPasswordResetEmail(firebaseAuth, email);
     setAuthStatus("Te enviamos un email de recuperacion. Abri el enlace para crear una nueva contrasena.", "success");
     authElements.loginEmail.value = email;
     showAuthView("login", { keepStatus: true });
