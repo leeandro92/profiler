@@ -293,9 +293,6 @@ function createAdministratorSummaryCard(summary) {
         </div>
       </div>
 
-      <div class="admin-readonly-note">
-        Comprobante solo lectura
-      </div>
     </article>
   `;
 }
