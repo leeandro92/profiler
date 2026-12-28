@@ -52,25 +52,3 @@
     gap: 8px;
   }
 }
-
-@media (max-width: 760px) {
-  .calendar-toolbar {
-    grid-template-columns: minmax(0, 1fr) 44px 44px minmax(0, 1fr);
-    gap: 8px;
-  }
-
-  .calendar-toolbar .month-controls {
-    grid-column: 1 / -1;
-    grid-row: 1;
-  }
-
-  .calendar-toolbar #prevMonth,
-  .calendar-toolbar #nextMonth {
-    grid-row: 2;
-    width: 44px;
-    height: 44px;
-  }
-
-  .calendar-toolbar #prevMonth { grid-column: 2; }
-  .calendar-toolbar #nextMonth { grid-column: 3; }
-}
