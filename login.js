@@ -308,19 +308,11 @@ async function handleRecoverySubmit(event) {
   }
 
   setFormsDisabled(true);
-  setAuthStatus("Verificando cuenta registrada...", "loading");
+  setAuthStatus("Solicitando enlace de recuperacion...", "loading");
 
   try {
-    const accountExists = await registeredEmailExists(email);
-
-    if (!accountExists) {
-      setAuthStatus("No existe una cuenta registrada con ese correo.", "error");
-      return;
-    }
-
-    setAuthStatus("Enviando email de recuperacion...", "loading");
     await authTools.sendPasswordResetEmail(firebaseAuth, email);
-    setAuthStatus("Te enviamos un email de recuperacion. Abri el enlace para crear una nueva contrasena.", "success");
+    setAuthStatus("Si el correo esta registrado, recibiras un enlace de recuperacion. Revisa tambien spam.", "success");
     authElements.loginEmail.value = email;
     showAuthView("login", { keepStatus: true });
   } catch (error) {
