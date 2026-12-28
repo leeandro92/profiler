@@ -785,6 +785,67 @@ input:focus {
   max-width: 120px;
 }
 
+.vacation-day-guide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+}
+
+.vacation-day-guide-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #fff1f2;
+  color: #27272a;
+}
+
+.vacation-day-guide-item + .vacation-day-guide-item {
+  background: #f1f5f9;
+}
+
+.vacation-day-guide-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #be123c;
+  color: white;
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+
+.vacation-day-guide-item + .vacation-day-guide-item .vacation-day-guide-icon {
+  background: #334155;
+}
+
+.vacation-day-guide-item strong {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.vacation-day-guide-item p {
+  margin: 4px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .vacation-day-guide {
+    grid-template-columns: 1fr;
+    padding: 10px;
+    gap: 8px;
+  }
+}
+
 .weekday-row,
 .calendar-grid {
   display: grid;
