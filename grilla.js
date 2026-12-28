@@ -17,7 +17,6 @@ const PERSON_GENDERS = {
   "acuña franco": "hombre",
   "acuna franco": "hombre",
   "ailin andres": "mujer",
-  "aloe juan": "hombre",
   "aros axel": "hombre",
   "castillo carlos": "hombre",
   "catarina miloslavich": "mujer",
@@ -52,8 +51,6 @@ const PERSON_COLORS = {
   "sofia ibarra": "#ea580c",
   "axel aros": "#0891b2",
   "aros axel": "#0891b2",
-  "juan aloe": "#ca8a04",
-  "aloe juan": "#ca8a04",
   "carlos castillo": "#4f46e5",
   "castillo carlos": "#4f46e5",
   "catarina miloslavich": "#f97316",
@@ -88,7 +85,6 @@ const GRILLA_LEGEND_PEOPLE = [
   { name: "Elena Rubilar", color: "#7c3aed" },
   { name: "Sofia Ibarra", color: "#ea580c" },
   { name: "Axel Aros", color: "#0891b2" },
-  { name: "Juan Aloe", color: "#ca8a04" },
   { name: "Carlos Castillo", color: "#4f46e5" },
   { name: "Laura Brest", color: "#16a34a" },
   { name: "Milagros Rolon", color: "#be123c" },
@@ -117,8 +113,6 @@ const GRILLA_YEAR_KEY = "profilers-grilla-year";
 const elements = {
   table: document.querySelector("#grillaTable"),
   year: document.querySelector("#grillaYear"),
-  loadButton: document.querySelector("#loadGrillaData"),
-  downloadButton: document.querySelector("#downloadGrillaImage"),
   status: document.querySelector("#grillaStatus"),
   legend: document.querySelector("#grillaLegendList"),
 };
@@ -130,8 +124,6 @@ function init() {
   const savedYear = Number(localStorage.getItem(GRILLA_YEAR_KEY));
   elements.year.value = isValidYear(savedYear) ? savedYear : currentYear;
   elements.year.addEventListener("change", handleYearChange);
-  elements.loadButton.addEventListener("click", handleLoadDatabaseData);
-  elements.downloadButton.addEventListener("click", handleDownloadImage);
   renderGrillaLegend();
   loadCachedGridData();
   renderGrid(Number(elements.year.value));
@@ -161,17 +153,12 @@ function handleYearChange() {
   renderGrid(Number(elements.year.value));
 }
 
-async function handleLoadDatabaseData() {
-  await refreshGridDataFromDatabase({ automatic: false });
-}
-
 async function refreshGridDataFromDatabase({ automatic = false } = {}) {
   if (!window.VacationDatabase?.getAll) {
     if (!hasCachedGrid) showStatus("No esta disponible la conexion con la base de datos.", "error");
     return;
   }
 
-  elements.loadButton.disabled = true;
   showStatus(automatic ? "Sincronizando grilla con Firestore..." : "Trayendo datos desde Firestore...", "loading");
 
   try {
@@ -190,8 +177,6 @@ async function refreshGridDataFromDatabase({ automatic = false } = {}) {
         : "No se pudieron traer los datos desde Firestore.",
       hasCachedGrid ? "success" : "error",
     );
-  } finally {
-    elements.loadButton.disabled = false;
   }
 }
 

@@ -24,7 +24,6 @@ const GROUPS = [
     people: [
       { id: "g1-nieto", name: "Nieto", gender: "hombre" },
       { id: "g1-scalora", name: "Scalora", gender: "mujer" },
-      { id: "g1-aloe", name: "Aloe", gender: "hombre", blockedRoles: ["embarque.etd"] },
       {
         id: "g1-rubilar",
         name: "Rubilar",

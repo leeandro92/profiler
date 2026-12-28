@@ -5,7 +5,6 @@ const people = [
   { name: "Elena Rubilar", color: "#7c3aed" },
   { name: "Sofia Ibarra", color: "#ea580c" },
   { name: "Axel Aros", color: "#0891b2" },
-  { name: "Juan Aloe", color: "#ca8a04" },
   { name: "Carlos Castillo", color: "#4f46e5" },
   { name: "Laura Brest", color: "#16a34a" },
   { name: "Milagros Rolon", color: "#be123c" },
