@@ -26,6 +26,14 @@
   background: #f1f5f9;
 }
 
+.vacation-day-guide .vacation-day-guide-reminder {
+  grid-column: 1 / -1;
+  border-color: #fde68a;
+  border-left-color: #b45309;
+  background: #fffbeb;
+  color: #78350f;
+}
+
 .vacation-day-guide .vacation-day-guide-item strong {
   font-size: 1rem;
   font-weight: 800;
