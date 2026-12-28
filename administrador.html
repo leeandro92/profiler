@@ -7,7 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="administrador.css?v=20261202-1">
+  <link rel="stylesheet" href="administrador.css?v=20261205-1">
+  <link rel="stylesheet" href="vacation-guide.css?v=20261205-1">
   <link rel="stylesheet" href="profile-menu.css?v=20260510-1">
 </head>
 <body class="admin-auth-locked">
@@ -42,6 +43,14 @@
     </header>
 
     <main class="admin-readonly-main">
+      <aside class="vacation-day-guide" aria-label="Tipos de dias de vacaciones">
+        <div class="vacation-day-guide-item">
+          <div><strong>Días hábiles</strong><p>Solo se puede salir de lunes a viernes. Sábados, domingos y feriados no se puede.</p></div>
+        </div>
+        <div class="vacation-day-guide-item">
+          <div><strong>Días de corrido</strong><p>Se puede salir cualquier día.</p></div>
+        </div>
+      </aside>
       <section class="calendar-section admin-calendar-section" aria-label="Calendario mensual">
         <div class="calendar-toolbar">
           <button class="icon-button" id="prevMonth" type="button" aria-label="Mes anterior" title="Mes anterior">
