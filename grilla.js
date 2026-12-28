@@ -641,6 +641,7 @@ function getLastName(name) {
 }
 
 function showStatus(message, type = "success") {
+  elements.status.hidden = type === "success" && /^(Datos cargados:|Ultima grilla cargada:)/.test(message);
   elements.status.textContent = message;
   elements.status.className = `grilla-status grilla-status--${type}`;
 }
