@@ -40,7 +40,7 @@ initAuthNavigation();
 syncOwnerNavigationFromBody();
 
 async function initAuthNavigation() {
-  setAuthNavigationState(null);
+  setAuthNavigationState(null, { pending: true });
   setupAuthProfileMenus();
   lockOwnerProtectedShell();
 
@@ -112,7 +112,7 @@ async function createAuthNavClient() {
   };
 }
 
-function setAuthNavigationState(user) {
+function setAuthNavigationState(user, { pending = false } = {}) {
   const hasSession = Boolean(user);
   const isLoggedIn = isAcceptedAuthUser(user);
   const canSeeVacations = isAllowedVacationsUser(user);
@@ -142,7 +142,7 @@ function setAuthNavigationState(user) {
   });
 
   loginLinks.forEach((link) => {
-    toggleHidden(link, hasSession);
+    toggleHidden(link, hasSession || pending);
   });
 }
 
