@@ -232,7 +232,7 @@ function setupAuthProfileMenus() {
     button.dataset.profileMenuReady = "true";
     button.classList.add("auth-profile-trigger", "profile-gender-neutral");
     button.type = "button";
-    button.textContent = "--";
+    button.textContent = "Usuario";
     button.setAttribute("aria-label", "Abrir menu de usuario");
     button.setAttribute("aria-expanded", "false");
 
@@ -302,11 +302,11 @@ async function loadAuthUserProfile(user, firestoreTools) {
 
 function updateAuthProfileMenus(user, profile = {}) {
   authLogoutButtons.forEach((button) => {
-    const initials = user ? getProfileInitials(user, profile) : "--";
+    const displayName = user ? getProfileDisplayName(user, profile) : "Usuario";
     const gender = getProfileGender(user, profile);
 
-    button.textContent = initials;
-    button.title = user ? getProfileDisplayName(user, profile) : "Usuario";
+    button.textContent = displayName;
+    button.title = displayName;
     button.setAttribute("aria-label", user ? `Menu de usuario ${button.title}` : "Menu de usuario");
     button.classList.remove("profile-gender-male", "profile-gender-female", "profile-gender-neutral");
     button.classList.add(`profile-gender-${gender}`);
