@@ -622,6 +622,7 @@ function getContrastColor(hexColor) {
 
 function getLastName(name) {
   const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+  if (["juliana lopez", "lopez juliana"].includes(parts.join(" ").toLowerCase())) return "Lopez J.";
   return parts[parts.length - 1] || "";
 }
 

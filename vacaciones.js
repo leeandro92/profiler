@@ -1344,6 +1344,7 @@ function getInitials(name) {
 
 function getLastName(name) {
   const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+  if (["juliana lopez", "lopez juliana"].includes(parts.join(" ").toLowerCase())) return "Lopez J.";
   return parts.length > 1 ? parts[parts.length - 1] : parts[0] || "";
 }
 
